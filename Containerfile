@@ -1,7 +1,7 @@
 # Base image to build on top of. Overridable so the same recipe can be built
 # against plain Fedora Silverblue or the Universal Blue "main" variant.
 # Keep the default in sync with the matrix in .github/workflows/build.yml.
-ARG BASE_IMAGE=quay.io/fedora/fedora-silverblue:45
+ARG BASE_IMAGE=ghcr.io/ublue-os/silverblue-main:45
 
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
@@ -31,7 +31,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build_files/build.sh
-    
+
 ### LINTING
 ## Verify final image and contents are correct.
 RUN bootc container lint
