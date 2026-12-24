@@ -41,12 +41,17 @@ echo "::group:: Install"
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
+# this installs packages from Fedora repos
 dnf5 install -y \
   btop \
   tmux vim-enhanced git \
   fish zsh \
-  podman-compose
+  podman-compose \
+  fedora-bookmarks \
+  fedora-chromium-config \
+  fedora-flathub-remote \
+  firefox \
+  toolbox
 
 # Docker
 dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
